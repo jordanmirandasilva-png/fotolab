@@ -3,10 +3,10 @@ import { ArrowLeft, Redo2, Undo2, Layers } from "lucide-react";
 import { IconButton, Button } from "@/components/ui/button";
 
 export function EditorHeader({
-  onBack, onUndo, onRedo, canUndo, canRedo, onLayers, layersOpen, onExport, saving, title,
+  onBack, onUndo, onRedo, canUndo, canRedo, onLayers, layersOpen, onExport, saving, title, extra,
 }: {
   onBack: () => void; onUndo: () => void; onRedo: () => void; canUndo: boolean; canRedo: boolean;
-  onLayers?: () => void; layersOpen?: boolean; onExport: () => void; saving?: boolean; title?: string;
+  onLayers?: () => void; layersOpen?: boolean; onExport: () => void; saving?: boolean; title?: string; extra?: React.ReactNode;
 }) {
   return (
     <header className="flex h-[var(--editor-header-h)] items-center gap-1 bg-editor-surface px-1 pt-[env(safe-area-inset-top)]">
@@ -18,6 +18,7 @@ export function EditorHeader({
       {onLayers && (
         <IconButton label="Camadas" onClick={onLayers} active={layersOpen}><Layers className="size-5" /></IconButton>
       )}
+      {extra}
       <Button variant="editor-primary" size="sm" className="ml-1 mr-2" onClick={onExport} loading={saving}>
         Salvar
       </Button>

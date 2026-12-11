@@ -22,7 +22,6 @@ import { MediaGrid } from "@/components/editor/media-grid";
 
 // Imagens de exemplo feitas só com gradientes (nada de foto de terceiros)
 const SCENE = "linear-gradient(180deg,#f7b267 0%,#f4845f 35%,#7b4b94 70%,#2b2d42 100%)";
-const SCENE_EDIT = "linear-gradient(180deg,#ffd29a 0%,#ff8f6b 35%,#8f5aa8 70%,#2b2d42 100%)";
 const CUTOUT = "radial-gradient(circle at 50% 42%,#f4845f 0 22%,transparent 22.5%),radial-gradient(ellipse at 50% 85%,#7b4b94 0 30%,transparent 30.5%)";
 
 const TOOLS: Tool[] = [

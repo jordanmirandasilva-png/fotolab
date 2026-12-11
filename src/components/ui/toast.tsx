@@ -16,7 +16,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const push = useCallback((t: Omit<Item, "id">) => setItems((s) => [...s, { ...t, id: Date.now() + Math.random() }]), []);
   return (
     <Ctx.Provider value={push}>
-      <T.Provider swipeDirection="down" duration={4000}>
+      <T.Provider swipeDirection="up" duration={4000}>
         {children}
         {items.map((t) => {
           const Icon = icons[t.kind];
@@ -43,7 +43,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             </T.Root>
           );
         })}
-        <T.Viewport className="fixed inset-x-0 bottom-[calc(var(--editor-toolbar-h)+16px)] z-[60] mx-auto flex w-full max-w-sm flex-col gap-2 px-4 outline-none" />
+        <T.Viewport className="fixed inset-x-0 top-[calc(var(--header-h)+8px+env(safe-area-inset-top))] z-[60] mx-auto flex w-full max-w-sm flex-col gap-2 px-4 outline-none" />
       </T.Provider>
     </Ctx.Provider>
   );
