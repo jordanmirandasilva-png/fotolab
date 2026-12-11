@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# fotolab
 
-## Getting Started
+Editor de fotos com IA que roda no navegador — projeto de estudo, reconstruindo do zero (sem copiar código nem assets) as funcionalidades centrais de editores como o Picsart.
 
-First, run the development server:
+## O que já funciona
+
+- Login por link no e-mail (Supabase Auth) — Google pronto no código, falta ativar no painel
+- Escolher foto da galeria ou câmera (corrige a rotação EXIF, limita a 12 MP para caber na memória do celular)
+- **Tirar o fundo com IA no próprio aparelho** (RMBG-1.4 via transformers.js num Web Worker — sem custo de servidor)
+- Trocar o fundo (transparente, original, desfoque, cores) e ajustar a borda com pincel (apagar/restaurar)
+- Desfazer/refazer, segurar para comparar com o original
+- Exportar PNG transparente ou JPG na resolução original, ou compartilhar (Web Share)
+- Projetos salvos automaticamente na nuvem com trava de revisão (evita sobrescrever edição de outro aparelho)
+- Créditos: gasto atômico no banco, idempotente (toque duplo não cobra duas vezes), reembolso automático se a IA falhar, extrato
+
+## Stack
+
+Next.js 15 (App Router) · TypeScript · Tailwind v4 com tokens de design · Radix UI · Supabase (Postgres + RLS + Storage + Auth) · transformers.js / ONNX Runtime Web · Vercel
+
+## Rodar localmente
 
 ```bash
+npm install
+cp .env.example .env.local   # preencha com as chaves do seu Supabase
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sem as variáveis do Supabase o app abre em **modo demonstração** (dados em memória).
+`NEXT_PUBLIC_FAKE_AI=1` troca a IA por uma máscara falsa, útil para testes automatizados.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+O banco está em [`design/schema.sql`](design/schema.sql). Planejamento, sistema de design e registro da construção em [`design/`](design/).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Licenças
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Código: seu.
+- Modelo RMBG-1.4 (BRIA AI): licença **não comercial** — ok para estudo/portfólio. Para uso comercial, troque por BiRefNet (MIT) ou uma API paga em `src/lib/ai/rmbg.worker.ts`.
+- Ícones Lucide (ISC), fonte Inter (OFL).
