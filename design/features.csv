@@ -1,0 +1,44 @@
+feature,area,priority,original,clone,notes
+Login com e-mail e Google,conta,must,yes,no,Apple login fica para app nativo
+Escolher foto da galeria ou câmera,importar,must,yes,no,input file com capture no PWA
+Canvas com zoom e pan,editor,must,yes,no,Konva.js ou Fabric.js
+Desfazer e refazer,editor,must,yes,no,histórico de estados do documento
+Cortar com proporções (1:1 4:5 9:16 livre),ajustes,must,yes,no,
+Girar e espelhar,ajustes,must,yes,no,
+Ajustes de brilho contraste saturação calor nitidez,ajustes,must,yes,no,filtros WebGL ou CSS filters na exportação
+Filtros prontos com intensidade,efeitos,must,yes,no,LUTs próprias
+Remover fundo com IA,ia,must,yes,no,core loop; rembg/BiRefNet ou API
+Refinar recorte com pincel apagar/restaurar,ia,must,yes,no,
+Trocar fundo (cor sólida imagem desfoque),ia,must,yes,no,
+Adicionar texto com fonte cor contorno sombra,texto,must,yes,no,Google Fonts
+Camadas transformáveis (mover girar escalar),editor,must,yes,no,
+Exportar JPG e PNG transparente,exportar,must,yes,no,
+Comparar antes/depois,editor,must,yes,no,
+Remover objeto com pincel (inpainting),ia,should,yes,no,LaMa ou API
+Melhorar / upscale 2x 4x,ia,should,yes,no,Real-ESRGAN ou API
+Gerador de imagem por texto,ia,should,yes,no,API de imagem; moderação de prompt
+Sistema de créditos com extrato,monetização,should,yes,no,devolver créditos em falha
+Stickers e adicionar foto como camada,stickers,should,yes,no,biblioteca open-source própria
+Painel de camadas (ordem ocultar opacidade),editor,should,yes,no,
+Salvar projeto na nuvem e reabrir,projetos,should,yes,no,Supabase Storage + json do documento
+Retoque de rosto (suavizar pele),retoque,should,yes,no,
+Compartilhar via Web Share API,exportar,should,yes,no,
+Aviso ao sair sem salvar,editor,should,yes,no,
+Paywall e assinatura,monetização,should,yes,no,Stripe; só demonstrativo no portfólio
+Instalar como PWA,plataforma,should,yes,no,manifest + service worker
+AI Replace (selecionar área + prompt),ia,could,yes,no,
+AI Expand (estender a imagem),ia,could,yes,no,
+Desenhar a mão livre,criativo,could,yes,no,
+Bordas e molduras,criativo,could,yes,no,
+Modos de mesclagem de camadas,editor,could,yes,no,
+Curvas e perspectiva,ajustes,could,yes,no,
+Edição em lote (várias fotos),produtividade,could,yes,no,útil para fotos de produto
+Colagem,criativo,could,yes,no,
+Stock de fotos gratuitas,importar,could,yes,no,Unsplash ou Pexels API
+Biblioteca de 60 mi de stickers e fontes do Picsart,conteúdo,skip,yes,skip,conteúdo próprio/licenciado
+Stock Getty Images,conteúdo,skip,yes,skip,parceria licenciada
+Comunidade feed desafios Spaces,social,skip,yes,skip,rede e usuários são deles
+Editor de vídeo,vídeo,skip,yes,skip,fora do recorte
+Face swap e AI avatars,ia,skip,yes,skip,fora do recorte e risco de abuso
+Assistente Aura e agentes de IA,ia,skip,yes,skip,marca e produto próprio
+Templates de design (logos posts cartões),design,skip,yes,skip,fora do recorte; conteúdo deles
