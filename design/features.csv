@@ -1,30 +1,30 @@
 feature,area,priority,original,clone,notes
-Login com e-mail e Google,conta,must,yes,no,Apple login fica para app nativo
-Escolher foto da galeria ou câmera,importar,must,yes,no,input file com capture no PWA
-Canvas com zoom e pan,editor,must,yes,no,Konva.js ou Fabric.js
-Desfazer e refazer,editor,must,yes,no,histórico de estados do documento
+Login com e-mail e Google,conta,must,yes,partial,link por e-mail pronto; Google depende de ativar no painel do Supabase
+Escolher foto da galeria ou câmera,importar,must,yes,yes,corrige rotação EXIF; limita a 12 MP
+Canvas com zoom e pan,editor,must,yes,partial,canvas com encaixe na tela; sem zoom/pan ainda
+Desfazer e refazer,editor,must,yes,yes,50 passos; Ctrl+Z / Ctrl+Shift+Z
 Cortar com proporções (1:1 4:5 9:16 livre),ajustes,must,yes,no,
 Girar e espelhar,ajustes,must,yes,no,
 Ajustes de brilho contraste saturação calor nitidez,ajustes,must,yes,no,filtros WebGL ou CSS filters na exportação
 Filtros prontos com intensidade,efeitos,must,yes,no,LUTs próprias
-Remover fundo com IA,ia,must,yes,no,core loop; rembg/BiRefNet ou API
-Refinar recorte com pincel apagar/restaurar,ia,must,yes,no,
-Trocar fundo (cor sólida imagem desfoque),ia,must,yes,no,
+Remover fundo com IA,ia,must,yes,yes,RMBG-1.4 no navegador (licença não comercial: ok para portfólio); 1 crédito; reembolso em falha
+Refinar recorte com pincel apagar/restaurar,ia,must,yes,yes,
+Trocar fundo (cor sólida imagem desfoque),ia,must,yes,yes,"sem fundo, original, 2 desfoques, 7 cores"
 Adicionar texto com fonte cor contorno sombra,texto,must,yes,no,Google Fonts
 Camadas transformáveis (mover girar escalar),editor,must,yes,no,
-Exportar JPG e PNG transparente,exportar,must,yes,no,
-Comparar antes/depois,editor,must,yes,no,
+Exportar JPG e PNG transparente,exportar,must,yes,yes,resolução cheia
+Comparar antes/depois,editor,must,yes,yes,segurar para ver o original
 Remover objeto com pincel (inpainting),ia,should,yes,no,LaMa ou API
 Melhorar / upscale 2x 4x,ia,should,yes,no,Real-ESRGAN ou API
 Gerador de imagem por texto,ia,should,yes,no,API de imagem; moderação de prompt
-Sistema de créditos com extrato,monetização,should,yes,no,devolver créditos em falha
+Sistema de créditos com extrato,monetização,should,yes,partial,"saldo, gasto atômico, reembolso e extrato prontos; créditos semanais/mensais ainda não"
 Stickers e adicionar foto como camada,stickers,should,yes,no,biblioteca open-source própria
 Painel de camadas (ordem ocultar opacidade),editor,should,yes,no,
-Salvar projeto na nuvem e reabrir,projetos,should,yes,no,Supabase Storage + json do documento
+Salvar projeto na nuvem e reabrir,projetos,should,yes,yes,autosave com trava de revisão; miniatura
 Retoque de rosto (suavizar pele),retoque,should,yes,no,
-Compartilhar via Web Share API,exportar,should,yes,no,
-Aviso ao sair sem salvar,editor,should,yes,no,
-Paywall e assinatura,monetização,should,yes,no,Stripe; só demonstrativo no portfólio
+Compartilhar via Web Share API,exportar,should,yes,yes,
+Aviso ao sair sem salvar,editor,should,yes,partial,aviso do navegador só se houver salvamento pendente
+Paywall e assinatura,monetização,should,yes,partial,tela de planos; sem Stripe ainda
 Instalar como PWA,plataforma,should,yes,no,manifest + service worker
 AI Replace (selecionar área + prompt),ia,could,yes,no,
 AI Expand (estender a imagem),ia,could,yes,no,

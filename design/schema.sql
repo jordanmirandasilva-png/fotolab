@@ -146,7 +146,7 @@ create view credit_balances with (security_invoker = true) as
 
 -- gasto atômico: trava o usuário, confere saldo, cria job + débito na mesma transação
 create or replace function start_ai_job(
-  p_tool text, p_model text, p_cost int, p_idempotency_key text,
+  p_tool text, p_model text, p_idempotency_key text,
   p_input_asset uuid default null, p_mask_asset uuid default null,
   p_prompt text default null, p_params jsonb default '{}', p_project uuid default null
 ) returns ai_jobs
@@ -155,8 +155,13 @@ declare
   v_user uuid := auth.uid();
   v_balance int;
   v_job ai_jobs;
+  -- custo decidido aqui, nunca pelo cliente
+  p_cost int := case p_tool
+    when 'remove_bg' then 1 when 'remove_object' then 2 when 'enhance' then 2
+    when 'replace' then 4 when 'expand' then 4 when 'generate' then 3 end;
 begin
   if v_user is null then raise exception 'not_authenticated'; end if;
+  if p_cost is null then raise exception 'unknown_tool'; end if;
 
   -- mesma chave = mesmo job (duplo clique, retry de rede)
   select * into v_job from ai_jobs where user_id = v_user and idempotency_key = p_idempotency_key;
@@ -262,3 +267,36 @@ create policy "own folder write" on storage.objects for insert
   with check (bucket_id = 'assets' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "own folder delete" on storage.objects for delete
   using (bucket_id = 'assets' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- ---------------------------------------------------------------
+-- IA que roda no navegador (ex.: remover fundo com RMBG no aparelho):
+-- o próprio cliente conclui o job. Só vale para modelos "*-browser".
+-- ---------------------------------------------------------------
+create or replace function complete_browser_job(p_job uuid, p_ok boolean, p_output_asset uuid default null, p_error text default null)
+returns ai_jobs
+language plpgsql security definer set search_path = public as $$
+declare v_job ai_jobs;
+begin
+  select * into v_job from ai_jobs
+   where id = p_job and user_id = auth.uid() and model like '%-browser' and status in ('queued','running')
+   for update;
+  if not found then raise exception 'job_not_found'; end if;
+
+  if p_ok then
+    if p_output_asset is null or not exists (select 1 from assets where id = p_output_asset and user_id = auth.uid())
+    then raise exception 'asset_not_found'; end if;
+    update ai_jobs set status = 'succeeded', output_asset_id = p_output_asset,
+           finished_at = now(), started_at = coalesce(started_at, created_at)
+     where id = p_job returning * into v_job;
+  else
+    update ai_jobs set status = 'failed', error = left(p_error, 500), finished_at = now() where id = p_job;
+    perform refund_ai_job(p_job);
+    select * into v_job from ai_jobs where id = p_job;
+  end if;
+  return v_job;
+end $$;
+
+revoke execute on function start_ai_job(text,text,text,uuid,uuid,text,jsonb,uuid) from public, anon;
+revoke execute on function complete_browser_job(uuid,boolean,uuid,text) from public, anon;
+grant execute on function start_ai_job(text,text,text,uuid,uuid,text,jsonb,uuid) to authenticated;
+grant execute on function complete_browser_job(uuid,boolean,uuid,text) to authenticated;
